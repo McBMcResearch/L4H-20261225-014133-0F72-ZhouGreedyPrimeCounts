@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "terms of A393798",
+      "id": "prime",
+      "lean_fragment": "2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A393798",
+      "id": "gap",
+      "lean_fragment": "p < q ∧ zhouPrime q ∧ ∃ a b : Nat, q - p = 2 ^ a * 3 ^ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "terms of A393798",
+      "id": "start",
+      "lean_fragment": "f 0 = 2 ∧ f k = p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A393798",
+      "id": "step",
+      "lean_fragment": "i < k → zhouEligible (f i) (f (i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "terms of A393798",
+      "id": "least",
+      "lean_fragment": "∀ r : Nat, zhouEligible (f i) r → f (i + 1) ≤ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of decompositions",
+      "id": "count",
+      "lean_fragment": "ps.Nodup ∧ ps.length = c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "unordered sum",
+      "id": "unordered",
+      "lean_fragment": "p ∈ ps ↔ p ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2n into an unordered sum of two terms of A393798",
+      "id": "members",
+      "lean_fragment": "zhouTerm p ∧ zhouTerm (2 * n - p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of decompositions",
+      "id": "range",
+      "lean_fragment": "∀ i : Fin counts.length, zhouCount (i.val + 1) (counts.get i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0,1,1,1,2,1,2,2,2,2,3,3,3,2,3,2,4,4,2,3,4,3,4,5,4,3,5,3,4,6,3,5,6,2,",
+      "id": "first",
+      "lean_fragment": "0,1,1,1,2,1,2,2,2,2,3,3,3,2,3,2,4,4,2,3,4,3,4,5,4,3,5,3,4,6,3,5,6,2,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5,6,5,5,7,4,5,8,5,4,9,4,5,7,3,6,8,5,6,8,6,7,10,6,6,12,4,5,10,3,6,8,5,",
+      "id": "second",
+      "lean_fragment": "5,6,5,5,7,4,5,8,5,4,9,4,5,7,3,6,8,5,6,8,6,7,10,6,6,12,4,5,10,3,6,8,5,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5,7,6,8,10,5,5,11,3,7,9,4,7,9,4,5,11,8",
+      "id": "third",
+      "lean_fragment": "5,7,6,8,10,5,5,11,3,7,9,4,7,9,4,5,11,8",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a38370cde4ef214399d74aea9f69571889344854",
+  "reading": {
+    "en": {
+      "contribution": "The exact counts identify which even numbers have only one representation and how many choices survive the restriction.",
+      "credit": "Lei Zhou introduced both sequences, gave the table and posed the conjecture. The finite path description draws on the membership rule of bear20252026. Following a reduction by goldjoshua81-dev, mkahugu verified existence through index 10000. After a further split by walterreade, KoaOkano extended this to 10300, crediting mkahugu and a checking technique by Genbox.",
+      "motivation": "The first skipped prime removes a pair from the decompositions of one hundred thirty. How many pairs remain for each even number in the table?",
+      "statement": "Start with $2$. After a term $p$, take the least prime $q>p$ with $q-p=2^a3^b$ for integers $a,b\\ge0$, if such a prime exists. Let $G$ be the set of primes reached after finitely many steps, including $2$. For an integer $n\\ge1$, let $A(n)$ count pairs $p,q\\in G$ with $p\\le q$ and $p+q=2n$.\n\nFor $1\\le n\\le85$, the counts in increasing order of $n$ are as follows.\n\n$(A(1),\\ldots,A(10))=(0,1,1,1,2,1,2,2,2,2)$  \n$(A(11),\\ldots,A(20))=(3,3,3,2,3,2,4,4,2,3)$  \n$(A(21),\\ldots,A(30))=(4,3,4,5,4,3,5,3,4,6)$  \n$(A(31),\\ldots,A(40))=(3,5,6,2,5,6,5,5,7,4)$  \n$(A(41),\\ldots,A(50))=(5,8,5,4,9,4,5,7,3,6)$  \n$(A(51),\\ldots,A(60))=(8,5,6,8,6,7,10,6,6,12)$  \n$(A(61),\\ldots,A(70))=(4,5,10,3,6,8,5,5,7,6)$  \n$(A(71),\\ldots,A(80))=(8,10,5,5,11,3,7,9,4,7)$  \n$(A(81),\\ldots,A(85))=(9,4,5,11,8)$",
+      "title": "The first eighty-five restricted Goldbach counts"
+    },
+    "zh": {
+      "contribution": "精确计数可以看出哪些偶数只有一种分拆，以及施加限制后还剩下多少种选择。",
+      "credit": "Lei Zhou 定义了两个数列，给出数表并提出猜想。有限路径的写法参考了 bear20252026 的成员条件。goldjoshua81-dev 给出归约，mkahugu 核验了下标 3 至 10000 的存在性。walterreade 进一步拆分范围后，KoaOkano 把核验扩展到 10300，并注明沿用了 mkahugu 的工作和 Genbox 的检查方法。",
+      "motivation": "贪心选取时漏掉的第一个素数使一百三十少了一种分拆。表中每个偶数各有多少种分拆？",
+      "statement": "从 $2$ 开始。每得到一项 $p$，就取满足 $q>p$ 且 $q-p=2^a3^b$ 的最小素数 $q$，其中 $a,b$ 为非负整数。若无这样的素数就停止。令 $G$ 为有限步内能到达的素数集合，包括 $2$。对整数 $n\\ge1$，令 $A(n)$ 为满足 $p\\le q$ 且 $p+q=2n$ 的数对 $p,q\\in G$ 的个数。\n\n当 $1\\le n\\le85$ 时，按 $n$ 从小到大排列，计数如下。\n\n$(A(1),\\ldots,A(10))=(0,1,1,1,2,1,2,2,2,2)$  \n$(A(11),\\ldots,A(20))=(3,3,3,2,3,2,4,4,2,3)$  \n$(A(21),\\ldots,A(30))=(4,3,4,5,4,3,5,3,4,6)$  \n$(A(31),\\ldots,A(40))=(3,5,6,2,5,6,5,5,7,4)$  \n$(A(41),\\ldots,A(50))=(5,8,5,4,9,4,5,7,3,6)$  \n$(A(51),\\ldots,A(60))=(8,5,6,8,6,7,10,6,6,12)$  \n$(A(61),\\ldots,A(70))=(4,5,10,3,6,8,5,5,7,6)$  \n$(A(71),\\ldots,A(80))=(8,10,5,5,11,3,7,9,4,7)$  \n$(A(81),\\ldots,A(85))=(9,4,5,11,8)$",
+      "title": "前八十五项受限哥德巴赫分拆数"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-014133-0F72-ZhouGreedyPrimeCounts",
+  "review_scope": {
+    "boundary_cases": "Use exactly the indices one through eighty-five. Two cannot be a sum of two primes. Four uses two twice.",
+    "correspondence": {
+      "conclusion": "The exact number of unordered representations at each index equals the corresponding printed integer.",
+      "correspondence": "Primality is expressed by the lower bound two and the condition on divisors. Each gap is a product of powers with nonnegative exponents. A witness for membership specifies a finite initial path. Only positions through its endpoint are constrained. Each step must be eligible and no larger than any eligible successor. The endpoint at zero steps is two. The smaller summand is at most the index, so taking its complement never underflows. A list without duplicates contains precisely the possible smaller summands. Its length counts each unordered pair once, including a pair of equal terms. The position in the data list starts at zero and adding one gives the OEIS index.",
+      "definitions": "The summands are primes reached in finitely many greedy steps from two. An empty product gives gap one. Repetition is allowed.",
+      "hypotheses": "The first eighty-five positive integer indices in order.",
+      "reviewer": "site-review-q0m7kTzdgMXL1XveRZl_aKp8a82INuTWfJK5Bbquzhs",
+      "scope": "Use exactly the indices one through eighty-five. Two cannot be a sum of two primes. Four uses two twice.",
+      "source_statement": "Start with $2$. After a term $p$, take the least prime $q>p$ with $q-p=2^a3^b$ for integers $a,b\\ge0$, if such a prime exists. Let $G$ be the set of primes reached after finitely many steps, including $2$. For an integer $n\\ge1$, let $A(n)$ count pairs $p,q\\in G$ with $p\\le q$ and $p+q=2n$.\n\nFor $1\\le n\\le85$, the counts in increasing order of $n$ are as follows.\n\n$(A(1),\\ldots,A(10))=(0,1,1,1,2,1,2,2,2,2)$  \n$(A(11),\\ldots,A(20))=(3,3,3,2,3,2,4,4,2,3)$  \n$(A(21),\\ldots,A(30))=(4,3,4,5,4,3,5,3,4,6)$  \n$(A(31),\\ldots,A(40))=(3,5,6,2,5,6,5,5,7,4)$  \n$(A(41),\\ldots,A(50))=(5,8,5,4,9,4,5,7,3,6)$  \n$(A(51),\\ldots,A(60))=(8,5,6,8,6,7,10,6,6,12)$  \n$(A(61),\\ldots,A(70))=(4,5,10,3,6,8,5,5,7,6)$  \n$(A(71),\\ldots,A(80))=(8,10,5,5,11,3,7,9,4,7)$  \n$(A(81),\\ldots,A(85))=(9,4,5,11,8)$"
+    },
+    "dependencies": "Natural number arithmetic, divisibility, order, finite paths and finite lists.",
+    "domains": "The summands are primes reached in finitely many greedy steps from two. An empty product gives gap one. Repetition is allowed.",
+    "nonvacuity": "The starting prime is two. The permitted gap one leads to three, and six has the pair consisting of three twice.",
+    "preparer": "site-publication-a38370cde4ef214399d74aea9f69571889344854",
+    "reviewer": "site-review-q0m7kTzdgMXL1XveRZl_aKp8a82INuTWfJK5Bbquzhs",
+    "source_sha256": "8be846a78d667edf7864165e99d0b18917bf7865be06b9eb16f0dd53c8eeaeba",
+    "target_digest": "932545c9abe81e3dfd57109ef90ee25a30839c399449f7934fb8d19dab340bd1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lei Zhou"
+    ],
+    "locator": "OEIS A394657, revision nine, lines two through five, the three data rows and counting rule. The offset is one on line seventeen.",
+    "path": "README.md",
+    "prior_credit": "Lei Zhou introduced both sequences, gave the table and posed the conjecture. The finite path description draws on the membership rule of bear20252026. Following a reduction by goldjoshua81-dev, mkahugu verified existence through index 10000. After a further split by walterreade, KoaOkano extended this to 10300, crediting mkahugu and a checking technique by Genbox.",
+    "revision": "a38370cde4ef214399d74aea9f69571889344854",
+    "sha256": "8be846a78d667edf7864165e99d0b18917bf7865be06b9eb16f0dd53c8eeaeba"
+  },
+  "source_digest": "8be846a78d667edf7864165e99d0b18917bf7865be06b9eb16f0dd53c8eeaeba",
+  "sources": {
+    "README.md": {
+      "sha256": "8be846a78d667edf7864165e99d0b18917bf7865be06b9eb16f0dd53c8eeaeba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Init\n\ndef zhouPrime (p : Nat) : Prop :=\n  2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p\n\ndef zhouEligible (p q : Nat) : Prop :=\n  p < q ∧ zhouPrime q ∧ ∃ a b : Nat, q - p = 2 ^ a * 3 ^ b\n\ndef zhouTerm (p : Nat) : Prop :=\n  ∃ (k : Nat) (f : Nat → Nat), f 0 = 2 ∧ f k = p ∧\n    ∀ i : Nat, i < k → zhouEligible (f i) (f (i + 1)) ∧\n      ∀ r : Nat, zhouEligible (f i) r → f (i + 1) ≤ r\n\ndef zhouCount (n c : Nat) : Prop :=\n  ∃ ps : List Nat, ps.Nodup ∧ ps.length = c ∧\n    ∀ p : Nat, p ∈ ps ↔ p ≤ n ∧ zhouTerm p ∧ zhouTerm (2 * n - p)\n\ndef wishpool_target_prop : Prop :=\n  let counts : List Nat :=\n    [0,1,1,1,2,1,2,2,2,2,3,3,3,2,3,2,4,4,2,3,4,3,4,5,4,3,5,3,4,6,3,5,6,2,\n     5,6,5,5,7,4,5,8,5,4,9,4,5,7,3,6,8,5,6,8,6,7,10,6,6,12,4,5,10,3,6,8,5,\n     5,7,6,8,10,5,5,11,3,7,9,4,7,9,4,5,11,8]\n  ∀ i : Fin counts.length, zhouCount (i.val + 1) (counts.get i)\n",
+    "state": "preparing",
+    "target_digest": "932545c9abe81e3dfd57109ef90ee25a30839c399449f7934fb8d19dab340bd1"
+  },
+  "target_id": "proposition"
+}
