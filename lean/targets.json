@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "932545c9abe81e3dfd57109ef90ee25a30839c399449f7934fb8d19dab340bd1",
-      "source": {
-        "revision": "a38370cde4ef214399d74aea9f69571889344854",
-        "path": "README.md",
-        "sha256": "8be846a78d667edf7864165e99d0b18917bf7865be06b9eb16f0dd53c8eeaeba",
-        "authors": [
-          "Lei Zhou"
-        ],
-        "locator": "OEIS A394657, revision nine, lines two through five, the three data rows and counting rule. The offset is one on line seventeen.",
-        "prior_credit": "Lei Zhou introduced both sequences, gave the table and posed the conjecture. The finite path description draws on the membership rule of bear20252026. Following a reduction by goldjoshua81-dev, mkahugu verified existence through index 10000. After a further split by walterreade, KoaOkano extended this to 10300, crediting mkahugu and a checking technique by Genbox."
-      },
       "reading": {
         "en": {
           "statement": "Start with $2$. After a term $p$, take the least prime $q>p$ with $q-p=2^a3^b$ for integers $a,b\\ge0$, if such a prime exists. Let $G$ be the set of primes reached after finitely many steps, including $2$. For an integer $n\\ge1$, let $A(n)$ count pairs $p,q\\in G$ with $p\\le q$ and $p+q=2n$.\n\nFor $1\\le n\\le85$, the counts in increasing order of $n$ are as follows.\n\n$(A(1),\\ldots,A(10))=(0,1,1,1,2,1,2,2,2,2)$  \n$(A(11),\\ldots,A(20))=(3,3,3,2,3,2,4,4,2,3)$  \n$(A(21),\\ldots,A(30))=(4,3,4,5,4,3,5,3,4,6)$  \n$(A(31),\\ldots,A(40))=(3,5,6,2,5,6,5,5,7,4)$  \n$(A(41),\\ldots,A(50))=(5,8,5,4,9,4,5,7,3,6)$  \n$(A(51),\\ldots,A(60))=(8,5,6,8,6,7,10,6,6,12)$  \n$(A(61),\\ldots,A(70))=(4,5,10,3,6,8,5,5,7,6)$  \n$(A(71),\\ldots,A(80))=(8,10,5,5,11,3,7,9,4,7)$  \n$(A(81),\\ldots,A(85))=(9,4,5,11,8)$",
@@ -35,7 +23,43 @@
           "title": "前八十五项受限哥德巴赫分拆数",
           "value": "精确计数可以看出哪些偶数只有一种分拆，以及施加限制后还剩下多少种选择。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Use exactly the indices one through eighty-five. Two cannot be a sum of two primes. Four uses two twice.",
+        "correspondence": {
+          "conclusion": "The exact number of unordered representations at each index equals the corresponding printed integer.",
+          "correspondence": "Primality is expressed by the lower bound two and the condition on divisors. Each gap is a product of powers with nonnegative exponents. A witness for membership specifies a finite initial path. Only positions through its endpoint are constrained. Each step must be eligible and no larger than any eligible successor. The endpoint at zero steps is two. The smaller summand is at most the index, so taking its complement never underflows. A list without duplicates contains precisely the possible smaller summands. Its length counts each unordered pair once, including a pair of equal terms. The position in the data list starts at zero and adding one gives the OEIS index.",
+          "definitions": "The summands are primes reached in finitely many greedy steps from two. An empty product gives gap one. Repetition is allowed.",
+          "hypotheses": "The first eighty-five positive integer indices in order.",
+          "reviewer": "site-review-q0m7kTzdgMXL1XveRZl_aKp8a82INuTWfJK5Bbquzhs",
+          "scope": "Use exactly the indices one through eighty-five. Two cannot be a sum of two primes. Four uses two twice.",
+          "source_statement": "Start with $2$. After a term $p$, take the least prime $q>p$ with $q-p=2^a3^b$ for integers $a,b\\ge0$, if such a prime exists. Let $G$ be the set of primes reached after finitely many steps, including $2$. For an integer $n\\ge1$, let $A(n)$ count pairs $p,q\\in G$ with $p\\le q$ and $p+q=2n$.\n\nFor $1\\le n\\le85$, the counts in increasing order of $n$ are as follows.\n\n$(A(1),\\ldots,A(10))=(0,1,1,1,2,1,2,2,2,2)$  \n$(A(11),\\ldots,A(20))=(3,3,3,2,3,2,4,4,2,3)$  \n$(A(21),\\ldots,A(30))=(4,3,4,5,4,3,5,3,4,6)$  \n$(A(31),\\ldots,A(40))=(3,5,6,2,5,6,5,5,7,4)$  \n$(A(41),\\ldots,A(50))=(5,8,5,4,9,4,5,7,3,6)$  \n$(A(51),\\ldots,A(60))=(8,5,6,8,6,7,10,6,6,12)$  \n$(A(61),\\ldots,A(70))=(4,5,10,3,6,8,5,5,7,6)$  \n$(A(71),\\ldots,A(80))=(8,10,5,5,11,3,7,9,4,7)$  \n$(A(81),\\ldots,A(85))=(9,4,5,11,8)$"
+        },
+        "dependencies": "Natural number arithmetic, divisibility, order, finite paths and finite lists.",
+        "domains": "The summands are primes reached in finitely many greedy steps from two. An empty product gives gap one. Repetition is allowed.",
+        "evidence": {
+          "audit_sha256": "b5c964f279af17b258f188f1e4a5c51650167ac56e0e9176215db7ba8c8c9083",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0eb0b3c44554d63097e2d3759023311031b336be18b7915dd39f55349f65404f"
+        },
+        "nonvacuity": "The starting prime is two. The permitted gap one leads to three, and six has the pair consisting of three twice.",
+        "preparer": "site-publication-a38370cde4ef214399d74aea9f69571889344854",
+        "reviewer": "site-review-q0m7kTzdgMXL1XveRZl_aKp8a82INuTWfJK5Bbquzhs",
+        "source_sha256": "8be846a78d667edf7864165e99d0b18917bf7865be06b9eb16f0dd53c8eeaeba",
+        "target_digest": "932545c9abe81e3dfd57109ef90ee25a30839c399449f7934fb8d19dab340bd1"
+      },
+      "source": {
+        "authors": [
+          "Lei Zhou"
+        ],
+        "locator": "OEIS A394657, revision nine, lines two through five, the three data rows and counting rule. The offset is one on line seventeen.",
+        "path": "README.md",
+        "prior_credit": "Lei Zhou introduced both sequences, gave the table and posed the conjecture. The finite path description draws on the membership rule of bear20252026. Following a reduction by goldjoshua81-dev, mkahugu verified existence through index 10000. After a further split by walterreade, KoaOkano extended this to 10300, crediting mkahugu and a checking technique by Genbox.",
+        "revision": "a38370cde4ef214399d74aea9f69571889344854",
+        "sha256": "8be846a78d667edf7864165e99d0b18917bf7865be06b9eb16f0dd53c8eeaeba"
+      },
+      "state": "ready",
+      "target_digest": "932545c9abe81e3dfd57109ef90ee25a30839c399449f7934fb8d19dab340bd1"
     }
   }
 }
