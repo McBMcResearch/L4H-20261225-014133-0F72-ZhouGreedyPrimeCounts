@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261225-014133-0F72-ZhouGreedyPrimeCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "932545c9abe81e3dfd57109ef90ee25a30839c399449f7934fb8d19dab340bd1",
+      "source": {
+        "revision": "a38370cde4ef214399d74aea9f69571889344854",
+        "path": "README.md",
+        "sha256": "8be846a78d667edf7864165e99d0b18917bf7865be06b9eb16f0dd53c8eeaeba",
+        "authors": [
+          "Lei Zhou"
+        ],
+        "locator": "OEIS A394657, revision nine, lines two through five, the three data rows and counting rule. The offset is one on line seventeen.",
+        "prior_credit": "Lei Zhou introduced both sequences, gave the table and posed the conjecture. The finite path description draws on the membership rule of bear20252026. Following a reduction by goldjoshua81-dev, mkahugu verified existence through index 10000. After a further split by walterreade, KoaOkano extended this to 10300, crediting mkahugu and a checking technique by Genbox."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start with $2$. After a term $p$, take the least prime $q>p$ with $q-p=2^a3^b$ for integers $a,b\\ge0$, if such a prime exists. Let $G$ be the set of primes reached after finitely many steps, including $2$. For an integer $n\\ge1$, let $A(n)$ count pairs $p,q\\in G$ with $p\\le q$ and $p+q=2n$.\n\nFor $1\\le n\\le85$, the counts in increasing order of $n$ are as follows.\n\n$(A(1),\\ldots,A(10))=(0,1,1,1,2,1,2,2,2,2)$  \n$(A(11),\\ldots,A(20))=(3,3,3,2,3,2,4,4,2,3)$  \n$(A(21),\\ldots,A(30))=(4,3,4,5,4,3,5,3,4,6)$  \n$(A(31),\\ldots,A(40))=(3,5,6,2,5,6,5,5,7,4)$  \n$(A(41),\\ldots,A(50))=(5,8,5,4,9,4,5,7,3,6)$  \n$(A(51),\\ldots,A(60))=(8,5,6,8,6,7,10,6,6,12)$  \n$(A(61),\\ldots,A(70))=(4,5,10,3,6,8,5,5,7,6)$  \n$(A(71),\\ldots,A(80))=(8,10,5,5,11,3,7,9,4,7)$  \n$(A(81),\\ldots,A(85))=(9,4,5,11,8)$",
+          "title": "The first eighty-five restricted Goldbach counts",
+          "value": "The exact counts identify which even numbers have only one representation and how many choices survive the restriction."
+        },
+        "zh": {
+          "statement": "从 $2$ 开始。每得到一项 $p$，就取满足 $q>p$ 且 $q-p=2^a3^b$ 的最小素数 $q$，其中 $a,b$ 为非负整数。若无这样的素数就停止。令 $G$ 为有限步内能到达的素数集合，包括 $2$。对整数 $n\\ge1$，令 $A(n)$ 为满足 $p\\le q$ 且 $p+q=2n$ 的数对 $p,q\\in G$ 的个数。\n\n当 $1\\le n\\le85$ 时，按 $n$ 从小到大排列，计数如下。\n\n$(A(1),\\ldots,A(10))=(0,1,1,1,2,1,2,2,2,2)$  \n$(A(11),\\ldots,A(20))=(3,3,3,2,3,2,4,4,2,3)$  \n$(A(21),\\ldots,A(30))=(4,3,4,5,4,3,5,3,4,6)$  \n$(A(31),\\ldots,A(40))=(3,5,6,2,5,6,5,5,7,4)$  \n$(A(41),\\ldots,A(50))=(5,8,5,4,9,4,5,7,3,6)$  \n$(A(51),\\ldots,A(60))=(8,5,6,8,6,7,10,6,6,12)$  \n$(A(61),\\ldots,A(70))=(4,5,10,3,6,8,5,5,7,6)$  \n$(A(71),\\ldots,A(80))=(8,10,5,5,11,3,7,9,4,7)$  \n$(A(81),\\ldots,A(85))=(9,4,5,11,8)$",
+          "title": "前八十五项受限哥德巴赫分拆数",
+          "value": "精确计数可以看出哪些偶数只有一种分拆，以及施加限制后还剩下多少种选择。"
+        }
+      }
+    }
+  }
 }
